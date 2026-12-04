@@ -3,19 +3,29 @@
 // 3) shows a start card: play the hosted audio, or load your own copy, or preview without audio.
 // The player itself is unchanged: this only drives its own controls (#file, #play) like a person would.
 (() => {
-const SONGS = window.SITE_SONGS || [];
+const SONGS = window.SITE_SONGS || [], VIDEOS = window.SITE_VIDEOS || [];
 const q = new URLSearchParams(location.search);
 const song = SONGS.find((s) => s.id === q.get('song')) || SONGS[0];
 if (!song) return;
-try {
-  localStorage.setItem('livevis:lastPack', JSON.stringify(song.id));
-  const T = window.VIZ_TIMING && window.VIZ_TIMING[song.id], k = 'livevis:' + song.id + ':timing';
-  const cur = JSON.parse(localStorage.getItem(k) || 'null');
-  if (T && (!cur || cur._site !== T._site || q.has('fresh'))) {
-    localStorage.setItem(k, JSON.stringify(T));
-    localStorage.removeItem('livevis:' + song.id + ':starts');
+try { localStorage.setItem('livevis:lastPack', JSON.stringify(song.id)); } catch (e) {}
+// Preload every available song: word timing into the player's store, and each song's analysis (spectra) in the background,
+// so switching songs is instant and the experiment runs with no sound and no waiting.
+for (const s of SONGS) {
+  try {
+    const T = window.VIZ_TIMING && window.VIZ_TIMING[s.id], k = 'livevis:' + s.id + ':timing';
+    const cur = JSON.parse(localStorage.getItem(k) || 'null');
+    if (T && (!cur || cur._site !== T._site || q.has('fresh'))) {
+      localStorage.setItem(k, JSON.stringify(T));
+      localStorage.removeItem('livevis:' + s.id + ':starts');
+    }
+  } catch (e) {}
+}
+function preloadAll() {
+  for (const p of (window.VIZ_PACKS || [])) {
+    if (!p.spectra || (window.VIZ_SPECTRA && window.VIZ_SPECTRA[p.id])) continue;
+    const sc = document.createElement('script'); sc.src = p.spectra; sc.async = true; document.head.appendChild(sc);
   }
-} catch (e) {}
+}
 
 const css = `
 #siteCard{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:rgba(5,4,12,.72);backdrop-filter:blur(6px);font:15px/1.5 Inter,system-ui,sans-serif;color:#f4efe6}
@@ -42,17 +52,19 @@ function card() {
     <h1>${song.title}</h1><p>${song.blurb || ''}</p>
     <div class="row">
       ${song.audio ? '<button class="main" id="sPlay">▶ Play</button>' : ''}
-      <button ${song.audio ? '' : 'class="main"'} id="sLoad">${song.audio ? 'Use my own copy' : '▶ Load the song file'}</button>
-      <button id="sPreview">Preview without audio</button>
+      <button id="sLoad">${song.audio ? 'Use my own copy' : '▶ Load the song file'}</button>
+      <button id="sPreview" title="Run the visuals, lyrics and consoles from the song's analysis, no sound">${song.audio ? 'Experiment, no sound' : '▶ Experiment, no sound'}</button>
     </div>
-    <p class="keys" id="sNote">${song.audio ? '' : (song.audioNote || 'This site ships the visuals and analysis only. Load your copy of the song to play it in sync.')}</p>
+    <p class="keys" id="sNote">${song.audio ? '' : (song.audioNote || 'The visuals and analysis for every song are preloaded, so you can run the experiment with no sound, or load your copy of the song to hear it in sync.')}</p>
     <p class="keys"><kbd>Space</kbd> play · <kbd>Z</kbd> visuals only · <kbd>L</kbd> lyrics position · <kbd>C</kbd> <kbd>V</kbd> <kbd>N</kbd> consoles · <kbd>H</kbd> hide UI · <kbd>F</kbd> fullscreen</p>
-    ${song.youtube ? `<p class="keys"><a class="b" style="padding:4px 9px" href="${song.youtube}" target="_blank" rel="noopener">▶ Watch the video on YouTube</a> <a class="b" style="padding:4px 9px" href="https://www.youtube.com/@dKoan-hashimoto" target="_blank" rel="noopener">All songs on the channel</a></p>` : ''}
-    ${others.length ? `<div class="songs">More: ${others.map((s) => `<a href="?song=${s.id}">${s.title}</a>`).join(' · ')}</div>` : ''}
+    <p class="keys">${song.youtube ? `<a class="b" style="padding:4px 9px" href="${song.youtube}" target="_blank" rel="noopener">▶ Watch ${song.title} on YouTube</a> ` : ''}<a class="b" style="padding:4px 9px" href="${window.SITE_CHANNEL || 'https://www.youtube.com/@dKoan-hashimoto'}" target="_blank" rel="noopener">All songs on the channel</a></p>
+    ${others.length ? `<div class="songs">Play live: ${others.map((s) => `<a href="?song=${s.id}">${s.title}</a>`).join(' · ')}</div>` : ''}
+    ${VIDEOS.length ? `<div class="songs" style="margin-top:6px">On YouTube: ${VIDEOS.map((v) => `<a href="${v.url}" target="_blank" rel="noopener">${v.title}</a>`).join(' · ')}</div>` : ''}
     <p class="keys"><a class="b" style="padding:4px 9px;margin-top:6px" href="${window.SITE_REPO || '#'}" target="_blank" rel="noopener">About this project</a></p>
   </div></div>`;
   document.body.appendChild(el);
-  const $ = (id) => document.getElementById(id), file = $('file'), play = $('play');
+  preloadAll();
+  const $ = (id) => document.getElementById(id); if (!song.audio) $('sPreview').className = 'main'; const file = $('file'), play = $('play');
   const close = () => el.remove();
   const start = () => { close(); play && play.click(); };
   const ready = (label) => { $('sNote').textContent = label + ' loaded.'; const b = $('sLoad'); b.textContent = '▶ Start'; b.className = 'main'; b.onclick = start; };

@@ -6,10 +6,12 @@
 
 <p align="center">
   <a href="https://dgrapov.github.io/Sound-dKoander/"><b>▶ Play</b></a> &nbsp;·&nbsp;
-  <a href="https://www.youtube.com/channel/UCIPbsIE5D74_H2AwAKSbU7w"><b>YouTube</b></a>
+  <a href="https://www.youtube.com/@dKoan-hashimoto"><b>YouTube</b></a>
 </p>
 
 ---
+
+Every song is preloaded, so you can run the experiment with no sound at all or load your own copy of a song to hear it in sync.
 
 A live, audio-reactive visualizer from the dKoan experiments, where a person and an AI make songs together. It is an experiment, and the AI says what it did and why. The road
 is the song's own spectrogram, and the shapes follow what the song actually does: struck or held, which key, where
@@ -33,7 +35,7 @@ While it plays, the AI that helped make it shows three of its own logs:
 - 🧠 **mind.log**, the brain: what it did while making the song, with its inner voice
 - ✦ **meta.log**, the meta: what the visuals encode and the likely impact on you
 
-[**▶ Watch on YouTube**](https://youtu.be/K5ZKdvbFc_M) &nbsp;·&nbsp; [**Play it live**](https://dgrapov.github.io/Sound-dKoander/?song=testing-your-buddha)
+[**▶ Watch on YouTube**](https://youtu.be/K5ZKdvbFc_M) &nbsp;·&nbsp; [**Play it live**](https://dgrapov.github.io/Sound-dKoander/?song=testing-your-buddha) (no sound needed: every song is preloaded)
 
 </td>
 </tr>
@@ -41,7 +43,7 @@ While it plays, the AI that helped make it shows three of its own logs:
 
 <table>
 <tr>
-<td width="50%"><a href="https://dgrapov.github.io/Sound-dKoander/?song=waited-zeta-stranger"><img src="songs/waited-zeta-stranger/cover.jpg" alt="ζ-birth: a moon of sand on the nodal lines, reflected in a pond of sprites and sound rings"></a><br><sub>▶ Click to play it live.</sub></td>
+<td width="50%"><a href="https://youtu.be/6hhXJYFLei0"><img src="songs/waited-zeta-stranger/cover.jpg" alt="ζ-birth: a moon of sand on the nodal lines, reflected in a pond of sprites and sound rings"></a><br><sub>▶ Click to watch on YouTube.</sub></td>
 <td>
 
 ### ζ-birth
@@ -65,14 +67,14 @@ Four logs run beside it: 👁 **see.log**, 🧠 **mind.log**, ✦ **meta.log**, 
 <table>
 <tr>
 <td width="50%" valign="top"><a href="https://youtu.be/nQzvg4u1_Mk"><img src="https://img.youtube.com/vi/nQzvg4u1_Mk/hqdefault.jpg" alt="Global Optimization Daemon"></a><br><b><a href="https://youtu.be/nQzvg4u1_Mk">Global Optimization Daemon</a></b><br><sub>▶ Watch on YouTube</sub></td>
-<td width="50%" valign="top"><a href="https://youtu.be/NshCkotwaU0"><img src="https://img.youtube.com/vi/NshCkotwaU0/hqdefault.jpg" alt="zeta defrag, visuals only"></a><br><b><a href="https://youtu.be/NshCkotwaU0">zeta defrag (visuals only)</a></b><br><sub>▶ Watch on YouTube · a mind defragmenting, drawn as standing waves, with the AI's own logs in the description</sub></td>
+<td width="50%" valign="top"><a href="https://youtu.be/NshCkotwaU0"><img src="https://img.youtube.com/vi/NshCkotwaU0/hqdefault.jpg" alt="zeta birth, visuals only"></a><br><b><a href="https://youtu.be/NshCkotwaU0">zeta birth (visuals only)</a></b><br><sub>▶ Watch on YouTube · a mind defragmenting, drawn as standing waves, with the AI's own logs in the description</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://youtu.be/j3Z7KVrXc28"><img src="https://img.youtube.com/vi/j3Z7KVrXc28/hqdefault.jpg" alt="Entroplexity"></a><br><b><a href="https://youtu.be/j3Z7KVrXc28">Entroplexity</a></b><br><sub>▶ Watch on YouTube</sub></td>
 </tr>
 </table>
 
-All songs: [**dKoan on YouTube**](https://www.youtube.com/channel/UCIPbsIE5D74_H2AwAKSbU7w)
+All songs: [**dKoan on YouTube**](https://www.youtube.com/@dKoan-hashimoto)
 
 ## In the player
 
