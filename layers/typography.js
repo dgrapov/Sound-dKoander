@@ -212,6 +212,7 @@ function apply(el, o) {
 
 window.VizType = {
   styles: Object.keys(STYLES),
+  fns: STYLES,   // the style functions themselves, read-only, for packs that set type on their own lines (cymatics: layers/cymstyle.js)
   // S: { t, dt, timing, styleOf(sectionName), host (div), ctx (canvas 2d), W, H, DPR, kick, kickEnv, palette, hueShift, fontSize, fx (0 = plain) }
   frame(S) {
     if (S.timing !== modelFor || S.styleKey !== styleFor) {

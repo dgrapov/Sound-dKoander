@@ -83,6 +83,8 @@ VizForms.register('songform', (cfg0) => {
       const sw = cfg.swirl || 'bops';
       if (S.kick) { if (sw === 'bops') vel += 0.25; waves.push({ age: 0, p: 0.6 + 0.4 * (S.kickEnv || 1) }); rips.push({ age: 0, u: S.t / D.dur }); }
       if (sw === 'accel') vel = Math.min(1.6, vel + dt * (0.1 + mid * 0.4)); else vel *= Math.exp(-dt * (sw === 'off' ? 3 : 1.6));
+      // cymatics tale hook (2026-12-04): layers/tale.js publishes VizTale.state; a story burst kicks the form and the story's energy speeds the swirl. No tale running: no change.
+      const TL = window.VizTale && VizTale.state; if (TL && TL.on) { S.tale = TL; S.kickEnv = Math.max(S.kickEnv || 0, 0.8 * TL.burst); kick = Math.max(kick, 0.8 * TL.burst); vel = Math.min(1.6, vel + dt * (0.45 * TL.E + 0.25 * TL.burst)); }
       spin += (0.03 + vel * 0.6) * dt;
       az += dt * (0.035 + vel * 0.08);
       el += ((cfg.tilt ?? CAM[Object.keys(SH)[to]] ?? 0.45) - el) * Math.min(1, dt * 1.2);

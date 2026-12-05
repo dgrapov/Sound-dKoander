@@ -1,8 +1,3 @@
-// Testing Your Buddha: meta.log, only Claude's comments (2026-11-15, D: "another log which only has your comments and this kind of
-// meta analysis"). Plain sentences, no code, no telemetry. Right side, under the meters (move it anywhere; N or ▤ meta.log toggles).
-// Per section: what the visuals carry on purpose (said out loud), my intent, the likely impact, then a few reflections on how I
-// am perceiving it and where I might be wrong. Live: a comment when I add or remove something, when the drums leave or return,
-// and every 30 s a note on the rhythm. Nothing works on the viewer that this log doesn't name.
 (() => {
 const ID = 'testing-your-buddha';
 const ENC = {

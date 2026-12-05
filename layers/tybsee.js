@@ -1,11 +1,3 @@
-// Testing Your Buddha: see.log, Claude's visual-analysis console (2026-11-15, v3; D: "reflect your visual analysis log and create
-// another console in addition to see your inner, make this for yourself"). Right panel, rendered by layers/tybconsole.js.
-// Source: songs/testing-your-buddha-watching-script.md and its analysis (01-final/visuals/sections_analysis.json).
-// On each section: what I measure · how it feels to me · what I chose to show · why. Then, live, every other beat: what I hear
-// (layers/hear.js), what is on screen now (form, subtraction, colour, texture, the one extra layer) and a self-check every
-// fifth line. Moments print as !! lines: drums leave / return, key colour changes, cue layers on and off, flash, void, stop.
-// The meta comments (encoded / intent / impact, rhythm, reflections) moved to meta.log (layers/tybmeta.js).
-// V or the ▤ see.log button toggles it.
 (() => {
 const ID = 'testing-your-buddha';
 const ROWS = {
@@ -67,10 +59,6 @@ const ROWS = {
 const CUEWHY = { crystal: 'held tones grow geometry', life: 'each hit is born as a cell: learning piling up', ridge: 'the song\'s own spectrum falling away while the drums are gone',
   metatron: 'a perfect golden shape: the picture', plate: 'the field answers the slam: sand finds the notes', mandala: 'the lift: twelve-fold, everything given back in order' };
 
-// What the visuals carry on purpose, said out loud (D, 2026-11-15: "consider how we are encoding hidden messages or subliminal
-// concepts ... I'd like to see your reflection of intent, observation, impact in your logs"). Rule: nothing works on the viewer
-// that this log doesn't name. The rhythm entrains (that is why the pulsing felt hypnotic), so it is kept gentle and flashes stay
-// well under 3 per second.
 const ENC = {
   'Intro':    { enc: 'the sun before any form; 無 already there', intent: 'start in the answer, not the question', impact: 'a viewer settles before anything asks for attention' },
   'Verse 1':  { enc: 'a knot of the song\'s own sound; cells born on every hit', intent: 'show learning as weight that keeps multiplying', impact: 'busy, slightly crowded; the eye looks for somewhere to rest' },

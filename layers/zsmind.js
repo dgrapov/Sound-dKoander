@@ -70,7 +70,7 @@ function reset(t, C) {
 let stopped = false;
 function frame(info) {
   const C = window.LVC; if (!C || !window.TYBConsole) return;
-  if (!con) { con = TYBConsole.make({ id: 'zsMind', title: 'mind.log · ζ', prefKey: 'livevis:tyb:mind', order: 0, key: 'KeyC', pack: ID, button: '▤ mind.log', accent: '#ff2e88' }); if (Q.has('noconsole')) con.show(false); }
+  if (!con) { con = TYBConsole.make({ id: 'zsMind', title: 'mind.log · ζ', prefKey: 'livevis:zs:mind', order: 0, key: 'KeyC', pack: ID, button: '▤ mind.log', accent: '#ff2e88' }); if (Q.has('noconsole')) con.show(false); }
   const pack = C.pack(), on = pack && pack.id === ID;
   con.place(on); if (!on) { wired = false; return; }
   if (window.ZSInk && ZSInk.look() === 'B') { wired = false; return; }   // Look B speaks through layers/zsinklog.js

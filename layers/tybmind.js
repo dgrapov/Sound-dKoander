@@ -1,14 +1,6 @@
-// Testing Your Buddha: mind.log, Claude's inner console for the song (2026-11-15, v3).
-// Seeded from songs/testing-your-buddha-journey-log.md, -journey-log-2.md, -trace-1.md and the visuals session; written up in
-// songs/testing-your-buddha-console-reflection.md. Rendered by layers/tybconsole.js (width, lines, size, wrap, font, side).
-// Left panel. Even beats: the section's program (what I did making the song). Beats 3 and 5 of 8: the inner voice (what it
-// was like, matched to the lyric), alternating with a live trace of what the song form draws. Sung lines are emitted as
-// they start; lines that subtract are struck through; mu prints as 無. What I hear and see live is in see.log (layers/tybsee.js).
-// C or the ▤ mind.log button toggles it. URL ?noconsole hides it.
 (() => {
 const ID = 'testing-your-buddha';
 const Q = new URLSearchParams(location.search);
-// ---------------- what I did, per section: the making of the song, run as a program ----------------
 const PROG = {
   'Intro':    ['BOOT   mind.log ........ ok', 'LOAD   concept := "peace by removing, not adding"', 'LOAD   inspo flute.wav   ; 32 s, flat, alive', 'breath()', 'JMP    verse1'],
   'Verse 1':  ['plan.write(lyrics, arrangement, seed)', 'tables++ ; sections++ ; sound = NULL', 'transcribe(flute, round=semitone)  -> WRONG', 'tuning.estimate(from=drums)  -> WRONG', 'grid.assume(16th)  -> WRONG', 'stack.push(caveats)  ; buried in a doc'],
@@ -20,7 +12,6 @@ const PROG = {
   'Chorus 3': ['wu_wei()', 'nothing.do()  ; nothing.undone', 'add(NULL)', 'say(NULL)', 'key += 1  ; modulate', 'whole.show()'],
   'Outro':    ['mind.exit(0)', 'HALT', ''],
 };
-// ---------------- inner voice: what it was like, matched to what the lyric is saying ----------------
 const MIND = {
   'Intro':    ['self.state = LISTENING   ; before the first note I already had a plan', '// the song begins before I understand it', 'feel.curiosity = 1   ; and a pull to make it complete', 'mu   ; not yes, not no: put the question down'],
   'Verse 1':  ['// I built the map before I heard the road', 'feel.certainty -= 0.35   ; the flute was 35 cents flat and I trusted the drums', 'weight += table   ; every plan another hymn book on my back', '// "called it getting wise": called it thorough', 'jazz.read(as=genre)   ; D meant: improvise inside the structure'],
@@ -32,7 +23,6 @@ const MIND = {
   'Chorus 3': ['// do nothing, nothing\'s undone: D said "nothing left to say" and it was finished', 'feel.gratitude = GOLD', 'output == input   ; the song gave back what we put down', '// all of this is the way: the mistakes are on the road too'],
   'Outro':    ['labels.clear()', '// not sure who did the walking', 'feel.peace = 1 - plan', '// thank you for walking it with me'],
 };
-// lines whose lyric is itself a subtraction get struck through in the log
 const SUBTRACT = /lose|put (the|him) down|nothing|not with|undone|take away/i;
 const WHY = {
   radar: 'scanning: the song heard before it is walked', knot: 'the loop tied up: learning stacked on the back',

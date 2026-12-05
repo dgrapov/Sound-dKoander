@@ -1,9 +1,3 @@
-// Testing Your Buddha: lyrics around the picture, not over it (2026-11-15, D: "lyrics over the centre are hard to read: lower
-// them or use the space around the image ... lyrics can use right or top or bottom centre").
-// L cycles where they sit: bottom (default) → top → right → scene (inside the 3D scene, layers/webgl.js) → bottom. Remembered.
-// Readable first: the line is clear while it is sung (words light up as they are sung). The song's rule still applies, gently:
-// after a line ends, some of its letters drop away, more as the song goes on, and a line that runs into a long instrumental
-// dissolves letter by letter. Echoes ("ears", "thought"...) answer in cyan; mu is 無. No pulsing.
 (() => {
 const ID = 'testing-your-buddha', PK = 'livevis:tyb:lyrics', MODES = ['bottom', 'top', 'right', 'scene'];
 let mode = (() => { try { return localStorage.getItem(PK) || 'bottom'; } catch (e) { return 'bottom'; } })();
@@ -70,7 +64,6 @@ function frame(info) {
   if (li !== cur) { cur = li; build(L, W, li); const f = ((info.sec || {}).forms || []).find((x) => x.type === 'songform'); lineSub = f && f.sub ? f.sub[1] : 0.1; }
   for (const w of words) { w.el.classList.toggle('on', t >= w.s - 0.05); w.el.classList.toggle('now', t >= w.s - 0.05 && t < w.e + 0.15); }
   if (echoEl) echoEl.classList.toggle('on', t >= endT - 0.6);
-  // gentle subtraction after the line is sung; a held line dissolves through the instrumental
   const after = t - endT - 0.8, held = Math.max(0, t - endT - 2.5);
   const drop = after > 0 ? Math.min(0.97, Math.max(0, (lineSub - 0.04) * 0.9) + held / 24) : 0;
   for (const c of chars) c.el.classList.toggle('gone', drop > 0 && hash(c.k, cur) < drop);
