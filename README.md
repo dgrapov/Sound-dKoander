@@ -11,7 +11,7 @@
 
 ---
 
-Every song is preloaded, so you can run the experiment with no sound at all or load your own copy of a song to hear it in sync.
+The landing screen is a rotating crystal of song cards: drag or scroll it, run an experiment, or open any song on YouTube. Every song is preloaded, so you can run the experiment with no sound at all or load your own copy of a song to hear it in sync.
 
 A live, audio-reactive visualizer from the dKoan experiments, where a person and an AI make songs together. It is an experiment, and the AI says what it did and why. The road
 is the song's own spectrogram, and the shapes follow what the song actually does: struck or held, which key, where
@@ -19,6 +19,22 @@ the drums fall away. The lyrics arrive on the words as they're sung. Everything 
 nothing is pre-rendered.
 
 ## Songs
+
+<table>
+<tr>
+<td width="50%"><a href="https://youtu.be/km0Xlu_ZPio"><img src="https://img.youtube.com/vi/km0Xlu_ZPio/hqdefault.jpg" alt="cymatic me"></a><br><sub>▶ Click to watch on YouTube.</sub></td>
+<td>
+
+### cymatic me
+*A song that starts from cymatics and an old parable.*
+
+The shapes sound makes in sand and water, and the story of good luck, bad luck, who knows, run through one song. The video is the newest on the channel.
+
+[**▶ Watch on YouTube**](https://youtu.be/km0Xlu_ZPio)
+
+</td>
+</tr>
+</table>
 
 <table>
 <tr>
@@ -67,7 +83,7 @@ Four logs run beside it: 👁 **see.log**, 🧠 **mind.log**, ✦ **meta.log**, 
 <table>
 <tr>
 <td width="50%" valign="top"><a href="https://youtu.be/nQzvg4u1_Mk"><img src="https://img.youtube.com/vi/nQzvg4u1_Mk/hqdefault.jpg" alt="Global Optimization Daemon"></a><br><b><a href="https://youtu.be/nQzvg4u1_Mk">Global Optimization Daemon</a></b><br><sub>▶ Watch on YouTube</sub></td>
-<td width="50%" valign="top"><a href="https://youtu.be/NshCkotwaU0"><img src="https://img.youtube.com/vi/NshCkotwaU0/hqdefault.jpg" alt="zeta birth, visuals only"></a><br><b><a href="https://youtu.be/NshCkotwaU0">zeta birth (visuals only)</a></b><br><sub>▶ Watch on YouTube · a mind defragmenting, drawn as standing waves, with the AI's own logs in the description</sub></td>
+<td width="50%" valign="top"><a href="https://youtu.be/NshCkotwaU0"><img src="https://img.youtube.com/vi/NshCkotwaU0/hqdefault.jpg" alt="zeta defrag, visuals only"></a><br><b><a href="https://youtu.be/NshCkotwaU0">zeta defrag (visuals only)</a></b><br><sub>▶ Watch on YouTube · a mind defragmenting, drawn as standing waves, with the AI's own logs in the description</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://youtu.be/j3Z7KVrXc28"><img src="https://img.youtube.com/vi/j3Z7KVrXc28/hqdefault.jpg" alt="Entroplexity"></a><br><b><a href="https://youtu.be/j3Z7KVrXc28">Entroplexity</a></b><br><sub>▶ Watch on YouTube</sub></td>
