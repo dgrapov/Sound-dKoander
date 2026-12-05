@@ -36,7 +36,7 @@ const css = `
 #sdk .brand{display:flex;align-items:center;gap:12px;letter-spacing:.3em;font-weight:300;font-size:13px;color:rgba(244,239,230,.85)}
 #sdk .gem{width:18px;height:18px;background:conic-gradient(from 20deg,#ff2e88,#ffd34d,#19e3ff,#9b5cff,#ff2e88);clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%);animation:gemSpin 6s linear infinite}
 @keyframes gemSpin{to{filter:hue-rotate(360deg)}}
-#sdk .x{pointer-events:auto;all:unset;cursor:pointer;padding:9px 18px 9px 22px;font-size:13.5px;color:#f4efe6;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background .2s,transform .2s}
+#sdk .x{all:unset;pointer-events:auto;cursor:pointer;padding:9px 18px 9px 22px;font-size:13.5px;color:#f4efe6;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background .2s,transform .2s}
 #sdk .x:hover{background:linear-gradient(135deg,rgba(255,46,136,.55),rgba(155,92,255,.4));transform:translateX(-3px)}
 #sdk .scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1800px;perspective-origin:50% 42%;cursor:grab;touch-action:pan-y;padding-bottom:72px;box-sizing:border-box}
 #sdk .ring{position:relative;width:var(--cw);height:var(--ch);transform-style:preserve-3d;will-change:transform}
