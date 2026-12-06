@@ -396,7 +396,7 @@ function resize() {
   // Render size (Tune → Screen): canvases are capped at 1920 px wide by default. On a high-DPI / 4K screen the old rule
   // (device pixels, up to 2×) drew ~4× the pixels of 1080p, and the 2026-11-06 recording dropped to 9–18 fps.
   const cap = [1920, 2560, Infinity][Math.round((tune && tune.renderMax) || 0)] || 1920;
-  DPR = Math.min(window.devicePixelRatio || 1, 2, cap / innerWidth);
+  DPR = Math.min(window.devicePixelRatio || 1, 2, cap / innerWidth) * (window.LV_QUALITY || 1);   // LV_QUALITY: ui/perf.js lowers it when frames drop
   W = cv.width = pcv.width = fcv.width = tcv.width = Math.floor(innerWidth * DPR); H = cv.height = pcv.height = fcv.height = tcv.height = Math.floor(innerHeight * DPR);
   S = Math.min(W, H) * 0.46; ctx.fillStyle = tune && tune.bgHue != null ? `hsl(${tune.bgHue|0},45%,${tune.bgLight}%)` : '#05060f'; ctx.fillRect(0, 0, W, H);
 }
@@ -1065,5 +1065,6 @@ requestAnimationFrame(frame);
 <script src="ui/looks.js"></script>
 <script src="ui/pad.js"></script>
 <script src="ui/views.js"></script>
+<script src="ui/perf.js"></script>
 </body>
 </html>

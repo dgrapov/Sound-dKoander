@@ -3,7 +3,7 @@ if (window.TYBConsole) return;
 const FONTS = [['mono', 'ui-monospace, Consolas, "Space Mono", monospace'], ['sans', 'system-ui, "Segoe UI", Inter, sans-serif'], ['serif', 'Georgia, "Times New Roman", serif']];
 const css = `
 .tybc{position:fixed;top:96px;pointer-events:none;z-index:5;line-height:1.5;border-radius:8px;overflow:hidden;
-  border:1px solid var(--acc33);box-shadow:0 0 24px var(--acc1f);backdrop-filter:blur(2px)}
+  border:1px solid var(--acc33);box-shadow:0 0 24px var(--acc1f)}
 .tybc .bar{cursor:grab;user-select:none;pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;height:20px;line-height:20px;padding:0 9px;font:10px ui-monospace,Consolas,monospace;
   letter-spacing:.08em;color:#ffb020;border-bottom:1px solid var(--acc33);background:var(--acc10)}
 .tybc .tools{display:flex;gap:1px;pointer-events:auto;opacity:.4;transition:opacity .2s;flex-wrap:nowrap}

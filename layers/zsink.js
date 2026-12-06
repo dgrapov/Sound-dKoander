@@ -232,7 +232,7 @@ function seamTurn(t, d, dt, pre, clx, brg, fin) {
   stats.yaw = +(seamYaw * 180 / Math.PI).toFixed(1); stats.inside = +seamIns.toFixed(2);
 }
 function layout() {
-  W = innerWidth; H = innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 1.5); cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  W = innerWidth; H = innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 1.5) * (window.LV_QUALITY || 1); cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   R = Math.min(W * 0.36, H * 0.34); cx = W / 2; cy = H * 0.40;
 }
 function ensure() {
