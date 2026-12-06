@@ -156,6 +156,9 @@ window.TYBConsole = {
       right: () => P.anchor === 'right' && P.x == null,
       dockInfo() { if (!el || !P.console || el.style.display === 'none' || P.pin === false || TL.eff() !== 'dock') return null; return { side: P.anchor === 'right' ? 'right' : 'left', w: Math.min(P.cw, innerWidth * 0.3) }; },
       el: () => el,
+      pack: o.pack, order: o.order || 0,
+      prefs: () => Object.assign({}, P),
+      setPrefs(v) { for (const k of ['cw', 'ch', 'cf', 'x', 'y', 'pin', 'col', 'wrap']) if (k in v) P[k] = v[k]; save(); if (el) style(); },
       place(active) {
         if (!active) { if (el) el.style.display = 'none'; if (dock) dock.style.display = 'none'; return; }
         build(); el.style.display = P.console ? '' : 'none'; TL.button(); if (dock) { dock.style.display = ''; dock.classList.toggle('on', P.console); }
@@ -169,6 +172,7 @@ window.TYBConsole = {
       if (e.code === o.key) { if (TL.mode === 'hidden') { TL.set(TL.last); api.show(true); } else api.show(!P.console); e.stopImmediatePropagation(); e.preventDefault(); }
     }, true);
     (window.__tybConsoles = window.__tybConsoles || [])[o.order || 0] = api;
+    (window.__tybAll = window.__tybAll || []).push(api);   // every log of every song (ui/views.js filters by pack)
     return api;
   },
 };

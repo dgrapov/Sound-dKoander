@@ -23,6 +23,7 @@ let box, btn, cur = -1, words = [], chars = [], echoEl = null, endT = 0, lineSub
 const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
 function setMode(m) { mode = m; try { localStorage.setItem(PK, m); } catch (e) {} if (btn) btn.textContent = '♪ lyrics: ' + m; cur = -1; if (box) box.className = m; }
 window.TYBLyrics = { mode: () => (active() ? mode : 'scene'), set: setMode };
+(window.LVLyrics = window.LVLyrics || {})[ID] = { mode: () => mode, set: setMode, modes: MODES };   // per song, for saved Views (ui/views.js)
 let isOn = false; const active = () => isOn;
 function ensure() {
   if (box) return;
