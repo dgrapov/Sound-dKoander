@@ -201,6 +201,7 @@
 <audio id="audio"></audio>
 
 <!-- song packs: add one <script> per song -->
+<script>window.DK_SIMPLE = !new URLSearchParams(location.search).has('full'); addEventListener('keydown', e => window.DK_KEY && window.DK_KEY(e), true);   // the simple screen (site/simple.js) hears keys first</script>
 <script src="layers/physics.js"></script>
 <script src="layers/forms.js"></script>
 <script src="layers/cymatics.js"></script>
@@ -217,8 +218,8 @@
 <script src="ui/fx-catalog.js"></script>
 <script src="songs/testing-your-buddha/timing.js"></script>
 <script src="songs/waited-zeta-stranger/timing.js"></script>
-<script src="songs/index.js?v=2710c2ff"></script>
-<script src="site/site.js?v=2710c2ff"></script>
+<script src="songs/index.js?v=2802525c"></script>
+<script src="site/site.js?v=2802525c"></script>
 
 <script>
 (() => {
@@ -478,6 +479,8 @@ $('file').addEventListener('change', e => {
   audio.src = URL.createObjectURL(f); hasAudio = true; playing = false; audioName = f.name;
   ensureAudioGraph(); updatePlay();
 });
+// a song that ships with the site: streamed from its own folder (site/simple.js)
+function loadUrl(url, name) { audio.pause(); audio.preload = 'auto'; audio.src = url; hasAudio = true; playing = false; audioName = name || url; updatePlay(); }
 const timingEnd = () => timing && Array.isArray(timing.beats) && timing.beats.length ? timing.beats[timing.beats.length - 1] + 2 : 0;
 const songEnd = () => hasAudio && isFinite(audio.duration) ? audio.duration : (timingEnd() || pack.length || starts[starts.length-1] + 20);
 const now = () => hasAudio ? audio.currentTime : clock;
@@ -1051,7 +1054,7 @@ window.LVC = {
   flash() { flashT = performance.now()/1000; },
   onFrame(cb) { frameHooks.push(cb); },
   pack: () => pack, packKey: s => key(s), store, timing: () => timing, now: () => now(), starts: () => starts, songEnd: () => songEnd(),
-  bands, sectionAt: t => sectionAt(t), seek: t => seek(t), togglePlay: () => togglePlay(), isPlaying: () => hasAudio ? !audio.paused : playing,
+  bands, sectionAt: t => sectionAt(t), seek: t => seek(t), togglePlay: () => togglePlay(), loadUrl: (u, n) => loadUrl(u, n), audio, isPlaying: () => hasAudio ? !audio.paused : playing,
   hideUI(on) { $('dock').classList.toggle('hidden', !!on); $('readout').classList.toggle('hidden', !!on); if (on) { $('tune').classList.add('hidden'); $('fx').classList.add('hidden'); } },
 };
 loadPack(store.get('livevis:lastPack', PACKS[0].id));
@@ -1064,7 +1067,9 @@ requestAnimationFrame(frame);
 <script src="ui/looks.generated.js"></script>
 <script src="ui/looks.js"></script>
 <script src="ui/pad.js"></script>
-<script src="ui/views.js"></script>
+<script src="ui/views.js?v=2802525c"></script>
 <script src="ui/perf.js"></script>
+<script src="site/sigils.js?v=2802525c"></script>
+<script src="site/simple.js?v=2802525c"></script>
 </body>
 </html>

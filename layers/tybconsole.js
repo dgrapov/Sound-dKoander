@@ -131,16 +131,18 @@ window.TYBConsole = {
       for (const b of el.querySelectorAll('[data-g=col]')) b.textContent = P.col ? '▸' : '▾';
       position(); draw();
     }
+    // the other logs of this same song, by slot (each song has its own set)
+    const peers = () => { const r = []; for (const c of (window.__tybAll || [])) if (c.pack === o.pack) r[c.order] = c; return r; };
     function position() {
       if (!el) return;
       if (P.x != null && !(P.pin !== false && TL.eff() === 'dock')) { el.style.left = P.x + 'px'; el.style.top = P.y + 'px'; el.style.right = 'auto'; el._top = null; return; }
       if (P.anchor === 'right') { const mt = document.getElementById('meters'), mr = mt && mt.getBoundingClientRect(), mv = mr && mr.height > 0 && getComputedStyle(mt).display !== 'none';
         let top = mv ? Math.round(mr.bottom + 10) : 16;
-        if (o.order) { const prev = (window.__tybConsoles || []).slice(0, o.order).reverse().find((c) => c && c.right && c.right() && c.el() && c.el().style.display !== 'none' && c.el().getBoundingClientRect().height); if (prev) top = Math.round(prev.el().getBoundingClientRect().bottom + 10); }
+        if (o.order) { const prev = peers().slice(0, o.order).reverse().find((c) => c && c.right && c.right() && c.el() && c.el().style.display !== 'none' && c.el().getBoundingClientRect().height); if (prev) top = Math.round(prev.el().getBoundingClientRect().bottom + 10); }
         el.style.left = 'auto'; el.style.right = '16px'; el._top = top; el.style.top = top + 'px'; return; }
       const hud = document.getElementById('hud'), r = hud && hud.getBoundingClientRect(), hv = r && r.height > 0 && getComputedStyle(hud).display !== 'none' && !document.body.classList.contains('tyb-zen');
       let top = hv ? Math.round(r.bottom + 10) : 16;
-      if (o.order) { const above = (window.__tybConsoles || [])[o.order - 1]; const ae = above && above.el(); if (ae && ae.style.display !== 'none') { const ar = ae.getBoundingClientRect(); if (ar.height) top = Math.round(ar.bottom + 10); } }
+      if (o.order) { const above = peers()[o.order - 1]; const ae = above && above.el(); if (ae && ae.style.display !== 'none') { const ar = ae.getBoundingClientRect(); if (ar.height) top = Math.round(ar.bottom + 10); } }
       el.style.left = '16px'; el.style.right = 'auto'; if (el._top !== top) { el._top = top; el.style.top = top + 'px'; }
     }
     function draw() {

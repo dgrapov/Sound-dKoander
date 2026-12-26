@@ -10,6 +10,7 @@ window.SITE_VIDEOS = [
  {"title": "Global Optimization Daemon", "url": "https://youtu.be/nQzvg4u1_Mk"},
  {"title": "Entroplexity", "url": "https://youtu.be/j3Z7KVrXc28"}
 ];
+window.SITE_HOME = "https://dgrapov.github.io/dKoan/";
 window.SITE_SONGS = [
  {
   "id": "testing-your-buddha",
@@ -17,8 +18,8 @@ window.SITE_SONGS = [
   "blurb": "Peace by removing, not adding. The road is the song's own spectrogram; three consoles show what the AI saw, did and meant.",
   "youtube": "https://youtu.be/K5ZKdvbFc_M",
   "cover": "songs/testing-your-buddha/cover.jpg",
-  "view": "inspector",
-  "audio": null
+  "view": null,
+  "audio": "songs/testing-your-buddha/audio.mp3"
  },
  {
   "id": "waited-zeta-stranger",
@@ -26,7 +27,7 @@ window.SITE_SONGS = [
   "blurb": "A tavern song about a line that was always there. A disk of horocycle rings, sand on the nodal lines, sprites with sonar rings; three consoles show what the AI saw, did and meant.",
   "youtube": "https://youtu.be/6hhXJYFLei0",
   "cover": "songs/waited-zeta-stranger/cover.jpg",
-  "view": "inspector",
-  "audio": null
+  "view": null,
+  "audio": "songs/waited-zeta-stranger/audio.mp3"
  }
 ];

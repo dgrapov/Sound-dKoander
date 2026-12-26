@@ -30,7 +30,7 @@ function preloadAll() {
 const css = `
 #sdk{position:fixed;inset:0;z-index:999;overflow:hidden;background:#05040c;color:#f4efe6;font:15px/1.5 Inter,system-ui,sans-serif;animation:sdkIn .5s ease;user-select:none;-webkit-user-select:none}
 @keyframes sdkIn{from{opacity:0}to{opacity:1}}
-#sdk.out{opacity:0;pointer-events:none;transition:opacity .3s}
+#sdk.out{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #sdkBg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sdk .top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;pointer-events:none}
 #sdk .brand{display:flex;align-items:center;gap:12px;letter-spacing:.3em;font-weight:300;font-size:13px;color:rgba(244,239,230,.85)}
@@ -104,9 +104,9 @@ function build() {
       row = `<a class="b main" href="${channel}" target="_blank" rel="noopener">▶ dKoan on YouTube</a><a class="b" href="${window.SITE_REPO || '#'}" target="_blank" rel="noopener">GitHub</a>`;
     } else {
       img = c.img; title = c.title; blurb = c.blurb || '';
-      tag = c.kind === 'live' ? '<i class="tag live">Live experiment</i>' : '<i class="tag">On YouTube</i>';
+      tag = c.kind === 'live' ? '<i class="tag live">Live, with sound</i>' : '<i class="tag">On YouTube</i>';
       row = c.kind === 'live'
-        ? `<button class="b main" data-go="${c.id}">▶ Experiment</button>${c.yt ? `<a class="b" href="${c.yt}" target="_blank" rel="noopener">YouTube</a>` : ''}`
+        ? `<button class="b main" data-go="${c.id}">▶ Play it live</button>${c.yt ? `<a class="b" href="${c.yt}" target="_blank" rel="noopener">YouTube</a>` : ''}`
         : `<a class="b main" href="${c.yt}" target="_blank" rel="noopener">▶ Watch on YouTube</a>`;
     }
     return `<div class="c" data-i="${i}" style="${style}"><div class="ci"><div class="im" style="background-image:url('${img}')"><svg class="fx" viewBox="0 0 160 90" preserveAspectRatio="none"></svg>${tag}</div><div class="in"><h2>${title}</h2><p>${blurb}</p><div class="row">${row}</div></div></div></div>`;
@@ -116,7 +116,7 @@ function build() {
     <div class="scene" id="sdkScene"><div class="ring" id="sdkRing">${list.map(cardHtml).join('')}</div></div>
     <div class="nav"><div class="navrow"><button class="arr" id="sdkL" aria-label="Previous">‹</button><div class="dots" id="sdkDots">${list.map((_, i) => `<b data-i="${i}"></b>`).join('')}</div><button class="arr" id="sdkR" aria-label="Next">›</button></div>
     <div class="now" id="sdkNow"></div>
-    <div class="hint">Experiment runs the visuals on a synthetic groove at the song's tempo, so there's nothing to upload. Drag or scroll the crystal · <kbd>←</kbd> <kbd>→</kbd> · <kbd>Enter</kbd> experiment · <kbd>Esc</kbd> close</div></div>`;
+    <div class="hint">Play a live song here, or watch the others on YouTube. Drag or scroll the crystal · <kbd>←</kbd> <kbd>→</kbd> · <kbd>Enter</kbd> play · <kbd>Esc</kbd> close</div></div>`;
   document.body.appendChild(el);
   const pill = document.createElement('button'); pill.id = 'sdkPill'; pill.textContent = '♫ Songs'; pill.style.display = 'none'; document.body.appendChild(pill);
 
@@ -258,7 +258,7 @@ function build() {
   }
 
   // ---- main loop ----
-  let open = true, raf = 0, last = performance.now();
+  let open = !window.DK_SIMPLE, raf = 0, last = performance.now();   // the simple screen opens first; the crystal waits behind its Songs sigil
   function frame(now_) {
     if (!open) return; raf = requestAnimationFrame(frame);
     const t = now_ / 1000, dt = Math.min(.05, (now_ - last) / 1000); last = now_;
@@ -278,13 +278,14 @@ function build() {
     }
     bg(t, dt);
   }
-  const openUI = () => { if (open) return; open = true; el.classList.remove('out'); pill.style.display = 'none'; last = performance.now(); raf = requestAnimationFrame(frame); };
+  const openUI = () => { if (open) return; open = true; el.style.display = ''; layout(); el.classList.remove('out'); pill.style.display = 'none'; last = performance.now(); raf = requestAnimationFrame(frame); };
   const closeUI = () => { open = false; cancelAnimationFrame(raf); el.classList.add('out'); pill.style.display = ''; };
   pill.onclick = openUI; $q('#sdkX').onclick = closeUI;
   const experiment = (id) => {
     const sel = document.getElementById('pack');
     if (sel && sel.value !== id) { sel.value = id; sel.dispatchEvent(new Event('change')); }
-    closeUI(); const play = document.getElementById('play'); play && play.click();
+    closeUI(); if (window.DKSimple) { DKSimple.play(id); return; }
+    const play = document.getElementById('play'); play && play.click();
   };
   el.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => experiment(b.dataset.go));
   addEventListener('keydown', (e) => {
@@ -296,8 +297,8 @@ function build() {
     else return;
     e.preventDefault(); e.stopPropagation();
   }, true);
-  mark(); raf = requestAnimationFrame(frame);
-  preloadAll();
+  mark(); if (open) { raf = requestAnimationFrame(frame); preloadAll(); } else { el.style.display = 'none'; el.classList.add('out'); pill.style.display = ''; }
+  window.SiteSongs = { open: openUI, close: closeUI };
 }
 if (document.readyState === 'complete') build(); else addEventListener('load', build);
 })();
