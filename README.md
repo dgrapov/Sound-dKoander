@@ -6,17 +6,36 @@
 
 <p align="center">
   <a href="https://dgrapov.github.io/Sound-dKoander/"><b>▶ Play</b></a> &nbsp;·&nbsp;
+  <a href="https://dgrapov.github.io/dKoan/"><b>dKoan, the front door</b></a> &nbsp;·&nbsp;
   <a href="https://www.youtube.com/@dKoan-hashimoto"><b>YouTube</b></a>
 </p>
 
 ---
 
-The landing screen is a rotating crystal of song cards: drag or scroll it, run an experiment, or open any song on YouTube. Every song is preloaded, so you can run the experiment with no sound at all or load your own copy of a song to hear it in sync.
+It opens on one sigil. **Press it and the song plays. Rest on it and it unfolds:** songs, looks, words, logs, a short tour, and the full desk of controls for anyone who wants it.
 
 A live, audio-reactive visualizer from the dKoan experiments, where a person and an AI make songs together. It is an experiment, and the AI says what it did and why. The road
 is the song's own spectrogram, and the shapes follow what the song actually does: struck or held, which key, where
 the drums fall away. The lyrics arrive on the words as they're sung. Everything is drawn live in your browser, and
 nothing is pre-rendered.
+
+## Newest
+
+<table>
+<tr>
+<td width="50%"><a href="https://dgrapov.github.io/dKoan/posts/lighten-unprison/"><img src="https://dgrapov.github.io/dKoan/media/art-lace.jpg" alt="lighten unprison: the Sonic Kaleidoscope in violet and teal"></a></td>
+<td>
+
+### lighten unprison
+*This song asks what changes when there are two.*
+
+It has its own instrument, the Sonic Kaleidoscope, and its own home.
+
+[**▶ Read and listen on dKoan**](https://dgrapov.github.io/dKoan/posts/lighten-unprison/)
+
+</td>
+</tr>
+</table>
 
 ## Songs
 
@@ -51,7 +70,7 @@ While it plays, the AI that helped make it shows three of its own logs:
 - 🧠 **mind.log**, the brain: what it did while making the song, with its inner voice
 - ✦ **meta.log**, the meta: what the visuals encode and the likely impact on you
 
-[**▶ Watch on YouTube**](https://youtu.be/K5ZKdvbFc_M) &nbsp;·&nbsp; [**Play it live**](https://dgrapov.github.io/Sound-dKoander/?song=testing-your-buddha) (no sound needed: every song is preloaded)
+[**▶ Watch on YouTube**](https://youtu.be/K5ZKdvbFc_M) &nbsp;·&nbsp; [**Play it live**](https://dgrapov.github.io/Sound-dKoander/?song=testing-your-buddha)
 
 </td>
 </tr>

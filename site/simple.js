@@ -50,7 +50,7 @@ addEventListener('resize', fan);
 // ---- songs: the sound streams from the song's own folder
 let armed = null;
 const arm = () => { const s = song(); if (!s || armed === s.id) return; armed = s.id; if (s.audio) C.loadUrl(s.audio, s.title); };
-function head() { const s = song() || { title: C.pack().title, blurb: '' }; $('dkT').textContent = s.title; $('dkB').textContent = (s.blurb || '').split('. ')[0].replace(/\.$/, '') + '.'; $('dkSw').innerHTML = SONGS.map((x) => `<button type="button" data-s="${x.id}" aria-pressed="${x.id === C.pack().id}">${x.title}</button>`).join(''); }
+function head() { const s = song() || { title: C.pack().title, blurb: '' }; $('dkT').textContent = s.title; document.title = s.title + ' · Sound dKoander'; $('dkB').textContent = (s.blurb || '').split('. ')[0].replace(/\.$/, '') + '.'; $('dkSw').innerHTML = SONGS.map((x) => `<button type="button" data-s="${x.id}" aria-pressed="${x.id === C.pack().id}">${x.title}</button>`).join(''); }
 function pick(id) { const sel = $('pack'); if (sel.value !== id) { if (C.isPlaying()) C.togglePlay(); sel.value = id; sel.dispatchEvent(new Event('change')); } armed = null; head(); }
 function play(id) { if (id) pick(id); arm(); if (has('dk-full')) { if (!C.isPlaying()) C.togglePlay(); return; } on('dk-on', true); if (!C.isPlaying()) C.togglePlay(); fan(); wake(); }
 $('dkSw').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) pick(b.dataset.s); };
