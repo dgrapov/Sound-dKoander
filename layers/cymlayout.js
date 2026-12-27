@@ -74,7 +74,7 @@ function frame() {
   if (btns) for (const k in btns) btns[k].style.display = active ? '' : 'none';
   if (was !== active) TL.label();
   document.body.classList.toggle('cym-nob', active && P.nob); document.body.classList.toggle('cym-on', active); document.body.classList.toggle('cym-notitle', active && P.not);
-  split = active && TL.mode === 'dock' && innerWidth >= 900;
+  split = active && TL.mode === 'dock' && innerWidth >= 900 && !(document.body.classList.contains('dk-s') && !document.body.classList.contains('dk-logs'));
   const punch = active && window.CymPhoton ? CymPhoton.punch() : 0;
   if (!split) { if (wasSplit) { leave(); wasSplit = false; } CENTER = null;
     if (active) for (const id of VIS) { const e = document.getElementById(id); if (!e) continue; if (punch > 0.001) { e.style.transformOrigin = '50% 50%'; e.style.transform = `scale(${(1 + punch).toFixed(4)})`; } else if (e.style.transform) { e.style.transform = ''; e.style.transformOrigin = ''; } }
