@@ -1,7 +1,9 @@
 (() => {
+(window.VIZ_LAYERS = window.VIZ_LAYERS || {})['waited-zeta-stranger'] = () => {
 for (const [flag, src] of [['__tybhear', 'layers/hear.js'], ['__tybcons', 'layers/tybconsole.js'], ['__zsmind', 'layers/zsmind.js'], ['__zssee', 'layers/zssee.js'], ['__zsmeta', 'layers/zsmeta.js'], ['__zscues', 'layers/zscues.js'], ['__zstiming', 'layers/zstiming.js'], ['__zsink', 'layers/zsink.js'], ['__zsinklog', 'layers/zsinklog.js'], ['__zsobj', 'layers/zsobject.js'], ['__zsseam', 'layers/zsseam.js'], ['__zsgrid', 'layers/zsgrid.js'], ['__zsmirror', 'layers/zsmirror.js'], ['__zszero', 'layers/zszero.js'], ['__zslyr', 'layers/zslyrics.js'], ['__tybview', 'layers/tybview.js']]) {
   if (!window[flag]) { window[flag] = 1; const s = document.createElement('script'); s.src = src + '?v=' + Date.now(); s.async = false; document.head.appendChild(s); }
 }
+};
 (window.VIZ_HEAR_FAMILIES = window.VIZ_HEAR_FAMILIES || {})['waited-zeta-stranger'] = {
   fam: (k) => !k ? 'minor' : /m$/.test(k) ? 'minor' : k === 'G' || k === 'D' ? 'lift' : k === 'C' ? 'home' : 'resolve',
   col: { minor: [1.12, 0.74, 0.5], home: [1.18, 1.06, 0.88], lift: [1.3, 1.0, 0.5], resolve: [1.2, 1.1, 0.9] },

@@ -20,12 +20,7 @@ for (const s of SONGS) {
     }
   } catch (e) {}
 }
-function preloadAll() {
-  for (const p of (window.VIZ_PACKS || [])) {
-    if (!p.spectra || (window.VIZ_SPECTRA && window.VIZ_SPECTRA[p.id])) continue;
-    const sc = document.createElement('script'); sc.src = p.spectra; sc.async = true; document.head.appendChild(sc);
-  }
-}
+// each song's analysis loads when the song is chosen (loadPack in index.html)
 
 const css = `
 #sdk{position:fixed;inset:0;z-index:999;overflow:hidden;background:#05040c;color:#f4efe6;font:15px/1.5 Inter,system-ui,sans-serif;animation:sdkIn .5s ease;user-select:none;-webkit-user-select:none}
@@ -297,7 +292,7 @@ function build() {
     else return;
     e.preventDefault(); e.stopPropagation();
   }, true);
-  mark(); if (open) { raf = requestAnimationFrame(frame); preloadAll(); } else { el.style.display = 'none'; el.classList.add('out'); pill.style.display = ''; }
+  mark(); if (open) { raf = requestAnimationFrame(frame); } else { el.style.display = 'none'; el.classList.add('out'); pill.style.display = ''; }
   window.SiteSongs = { open: openUI, close: closeUI };
 }
 if (document.readyState === 'complete') build(); else addEventListener('load', build);

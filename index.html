@@ -213,13 +213,21 @@
 <script src="layers/webgl.js"></script>
 <script src="layers/songforms.js"></script>
 <script src="layers/typography.js"></script>
-<script src="packs/testing-your-buddha.js"></script>
-<script src="packs/waited-zeta-stranger.js"></script>
+<script src="packs/lighten-unprison.js?v=dbeb04a6"></script>
+<script src="packs/cymatics.js?v=dbeb04a6"></script>
+<script src="packs/waited-zeta-stranger.js?v=dbeb04a6"></script>
+<script src="packs/testing-your-buddha.js?v=dbeb04a6"></script>
+<script src="packs/god2.js?v=dbeb04a6"></script>
+<script src="packs/entroplexity.js?v=dbeb04a6"></script>
 <script src="ui/fx-catalog.js"></script>
-<script src="songs/testing-your-buddha/timing.js"></script>
+<script src="songs/lighten-unprison/timing.js"></script>
+<script src="songs/cymatics/timing.js"></script>
 <script src="songs/waited-zeta-stranger/timing.js"></script>
-<script src="songs/index.js?v=2802525c"></script>
-<script src="site/site.js?v=2802525c"></script>
+<script src="songs/testing-your-buddha/timing.js"></script>
+<script src="songs/god2/timing.js"></script>
+<script src="songs/entroplexity/timing.js"></script>
+<script src="songs/index.js?v=dbeb04a6"></script>
+<script src="site/site.js?v=dbeb04a6"></script>
 
 <script>
 (() => {
@@ -375,6 +383,7 @@ function diceGroup(group) {
 // ---------------- pack loading ----------------
 function loadPack(id) {
   pack = PACKS.find(p => p.id === id) || PACKS[0];
+  if (window.VIZ_LAYERS && VIZ_LAYERS[pack.id]) VIZ_LAYERS[pack.id]();   // this song's own layers, loaded the first time it is chosen
   document.title = pack.title + ' · Live Visualizer';
   window.LV_START = pack.videoStart || 0;              // read by the record bookmarklet
   if (pack.spectra && !(window.VIZ_SPECTRA && window.VIZ_SPECTRA[pack.id])) { const sc = document.createElement('script'); sc.src = pack.spectra; sc.onerror = () => console.warn(pack.title + ': spectra file not found: ' + pack.spectra); document.head.appendChild(sc); }
@@ -1067,9 +1076,9 @@ requestAnimationFrame(frame);
 <script src="ui/looks.generated.js"></script>
 <script src="ui/looks.js"></script>
 <script src="ui/pad.js"></script>
-<script src="ui/views.js?v=2802525c"></script>
+<script src="ui/views.js?v=dbeb04a6"></script>
 <script src="ui/perf.js"></script>
-<script src="site/sigils.js?v=2802525c"></script>
-<script src="site/simple.js?v=06525e59"></script>
+<script src="site/sigils.js?v=dbeb04a6"></script>
+<script src="site/simple.js?v=dbeb04a6"></script>
 </body>
 </html>

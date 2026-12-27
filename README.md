@@ -29,9 +29,9 @@ nothing is pre-rendered.
 ### lighten unprison
 *This song asks what changes when there are two.*
 
-It has its own instrument, the Sonic Kaleidoscope, and its own home.
+It plays through its own instrument, the Sonic Kaleidoscope: the page, its shadow and the words in the middle, six readings of the sound around them.
 
-[**▶ Read and listen on dKoan**](https://dgrapov.github.io/dKoan/posts/lighten-unprison/)
+[**▶ Watch on YouTube**](https://youtu.be/yqmFIh7SEYg) &nbsp;·&nbsp; [**▶ Play it live**](https://dgrapov.github.io/Sound-dKoander/?song=lighten-unprison) &nbsp;·&nbsp; [**Read**](https://dgrapov.github.io/dKoan/posts/lighten-unprison/)
 
 </td>
 </tr>
@@ -47,9 +47,9 @@ It has its own instrument, the Sonic Kaleidoscope, and its own home.
 ### cymatic me
 *A song that starts from cymatics and an old parable.*
 
-The shapes sound makes in sand and water, and the story of good luck, bad luck, who knows, run through one song. The video is the newest on the channel.
+The shapes sound makes in sand and water, and the story of good luck, bad luck, who knows, run through one song. Prisms, trapped light and a witness follow the words.
 
-[**▶ Watch on YouTube**](https://youtu.be/km0Xlu_ZPio)
+[**▶ Watch on YouTube**](https://youtu.be/km0Xlu_ZPio) &nbsp;·&nbsp; [**▶ Play it live**](https://dgrapov.github.io/Sound-dKoander/?song=cymatics)
 
 </td>
 </tr>
@@ -101,11 +101,11 @@ Four logs run beside it: 👁 **see.log**, 🧠 **mind.log**, ✦ **meta.log**, 
 ### More from the channel
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://youtu.be/nQzvg4u1_Mk"><img src="https://img.youtube.com/vi/nQzvg4u1_Mk/hqdefault.jpg" alt="Global Optimization Daemon"></a><br><b><a href="https://youtu.be/nQzvg4u1_Mk">Global Optimization Daemon</a></b><br><sub>▶ Watch on YouTube</sub></td>
+<td width="50%" valign="top"><a href="https://youtu.be/nQzvg4u1_Mk"><img src="https://img.youtube.com/vi/nQzvg4u1_Mk/hqdefault.jpg" alt="Global Optimization Daemon"></a><br><b><a href="https://youtu.be/nQzvg4u1_Mk">Global Optimization Daemon</a></b><br><sub><a href="https://youtu.be/nQzvg4u1_Mk">▶ Watch</a> · <a href="https://dgrapov.github.io/Sound-dKoander/?song=god2">▶ Play it live</a></sub></td>
 <td width="50%" valign="top"><a href="https://youtu.be/NshCkotwaU0"><img src="https://img.youtube.com/vi/NshCkotwaU0/hqdefault.jpg" alt="zeta defrag, visuals only"></a><br><b><a href="https://youtu.be/NshCkotwaU0">zeta defrag (visuals only)</a></b><br><sub>▶ Watch on YouTube · a mind defragmenting, drawn as standing waves, with the AI's own logs in the description</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://youtu.be/j3Z7KVrXc28"><img src="https://img.youtube.com/vi/j3Z7KVrXc28/hqdefault.jpg" alt="Entroplexity"></a><br><b><a href="https://youtu.be/j3Z7KVrXc28">Entroplexity</a></b><br><sub>▶ Watch on YouTube</sub></td>
+<td width="50%" valign="top"><a href="https://youtu.be/j3Z7KVrXc28"><img src="https://img.youtube.com/vi/j3Z7KVrXc28/hqdefault.jpg" alt="Entroplexity"></a><br><b><a href="https://youtu.be/j3Z7KVrXc28">Entroplexity</a></b><br><sub><a href="https://youtu.be/j3Z7KVrXc28">▶ Watch</a> · <a href="https://dgrapov.github.io/Sound-dKoander/?song=entroplexity">▶ Play it live</a></sub></td>
 </tr>
 </table>
 

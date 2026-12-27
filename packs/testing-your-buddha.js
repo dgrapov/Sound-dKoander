@@ -1,7 +1,9 @@
 (() => {
+(window.VIZ_LAYERS = window.VIZ_LAYERS || {})['testing-your-buddha'] = () => {
 for (const [flag, src] of [['__tybhear', 'layers/hear.js'], ['__tybcons', 'layers/tybconsole.js'], ['__tybmind', 'layers/tybmind.js'], ['__tybsee', 'layers/tybsee.js'], ['__tybmeta', 'layers/tybmeta.js'], ['__tybcues', 'layers/tybcues.js'], ['__tyblyr', 'layers/tyblyrics.js'], ['__tybview', 'layers/tybview.js']]) {
   if (!window[flag]) { window[flag] = 1; const s = document.createElement('script'); s.src = src; s.async = false; document.head.appendChild(s); }
 }
+};
 const F = (shape, sub, swirl, sun, extra) => [Object.assign({ type: 'songform', song: 'testing-your-buddha', shape, sub, swirl, sun }, extra || {})];
 (window.VIZ_PACKS = window.VIZ_PACKS || []).push({
   id: 'testing-your-buddha',
